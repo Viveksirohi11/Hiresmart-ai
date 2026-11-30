@@ -1,3 +1,4 @@
+﻿const requestLogger = require('./middleware/requestLogger');
 import "dotenv/config";
 import { randomUUID } from "node:crypto";
 import express from "express";
@@ -12,6 +13,7 @@ import analysisRoutes from "./routes/analysisRoutes.js";
 const app = express();
 
 // DAY7_REQUEST_SECURITY_MIDDLEWARE
+app.use(requestLogger);
 app.use((req, res, next) => {
     const incomingId = req.headers["x-request-id"];
 
@@ -139,3 +141,4 @@ connectDB()
     console.error("Startup failed:", err.message);
     process.exit(1);
   });
+
