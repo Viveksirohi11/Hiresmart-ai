@@ -1,4 +1,5 @@
-﻿const requestLogger = require('./middleware/requestLogger');
+﻿const requestIdMiddleware = require('./middleware/requestIdMiddleware');
+const requestLogger = require('./middleware/requestLogger');
 import "dotenv/config";
 import { randomUUID } from "node:crypto";
 import express from "express";
@@ -11,6 +12,7 @@ import resumeRoutes from "./routes/resumeRoutes.js";
 import analysisRoutes from "./routes/analysisRoutes.js";
 
 const app = express();
+app.use(requestIdMiddleware);
 
 // DAY7_REQUEST_SECURITY_MIDDLEWARE
 app.use(requestLogger);
@@ -141,4 +143,5 @@ connectDB()
     console.error("Startup failed:", err.message);
     process.exit(1);
   });
+
 
