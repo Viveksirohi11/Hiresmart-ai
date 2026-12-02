@@ -8,7 +8,7 @@ A MERN-style MVP that accepts a PDF resume and job description, extracts resume 
 - AI comparison: match estimate, matched/missing skills, strengths, improvement suggestions, interview questions
 - Per-user analysis history
 - React dashboard and analysis result UI
-- Basic API security: Helmet, rate limiting, input validation, ownership checks
+- Basic API security: Helmet, rate limiting, input validation, ownership check
 
 > The match score is an AI-generated estimate, not a validated ATS score or a prediction of hiring outcomes. AI output can be wrong; users should verify recommendations. Do not add skills or experience that are not true.
 
