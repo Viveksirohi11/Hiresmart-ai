@@ -1,6 +1,6 @@
 # HireSmart AI — Resume & Job Description Analyzer
 
-A MERN-style MVP that accepts a PDF resume and job description, extracts resume text, requests a structured analysis from Gemini, and saves analysis history per user.
+A MERN-style MVP that accepts a PDF resume and job description, extracts resume text, requests a structured analysis from Gemini, and saves analysis history per users.
 
 ## Features
 - JWT registration/login
