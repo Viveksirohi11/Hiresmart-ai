@@ -5,14 +5,16 @@ import {
   listResumes,
   deleteResume,
 } from "../controllers/resumeController.js";
+
 import { requireAuth } from "../middleware/authMiddleware.js";
 import { uploadResume as upload } from "../middleware/uploadMiddleware.js";
 
 const router = Router();
 
+// Protect all resume routes
 router.use(requireAuth);
 
-// Validate uploaded resume before processing
+// Validate uploaded resume PDF
 const validateResumeFile = (req, res, next) => {
   if (!req.file) {
     return res.status(400).json({
@@ -21,10 +23,22 @@ const validateResumeFile = (req, res, next) => {
     });
   }
 
-  if (req.file.mimetype !== "application/pdf") {
+  const isPdfMimeType = req.file.mimetype === "application/pdf";
+  const hasPdfExtension = req.file.originalname
+    ?.toLowerCase()
+    .endsWith(".pdf");
+
+  if (!isPdfMimeType || !hasPdfExtension) {
     return res.status(400).json({
       success: false,
-      message: "Only PDF resumes are allowed.",
+      message: "Only PDF resume files are allowed.",
+    });
+  }
+
+  if (req.file.size === 0) {
+    return res.status(400).json({
+      success: false,
+      message: "Uploaded resume file cannot be empty.",
     });
   }
 
