@@ -13,6 +13,13 @@ import { requireAuth } from "../middleware/authMiddleware.js";
 
 const router = Router();
 
+// Handle errors from asynchronous controllers
+const asyncHandler = (handler) => {
+  return (req, res, next) => {
+    Promise.resolve(handler(req, res, next)).catch(next);
+  };
+};
+
 // Protect all analysis routes
 router.use(requireAuth);
 
@@ -20,7 +27,7 @@ router.use(requireAuth);
 const validateAnalysisId = (req, res, next) => {
   const { id } = req.params;
 
-  if (!mongoose.isValidObjectId(id)) {
+  if (typeof id !== "string" || !mongoose.isValidObjectId(id)) {
     return res.status(400).json({
       success: false,
       message: "Invalid analysis ID",
@@ -31,15 +38,24 @@ const validateAnalysisId = (req, res, next) => {
 };
 
 // Create a new resume analysis
-router.post("/analyze", createAnalysis);
+router.post("/analyze", asyncHandler(createAnalysis));
 
 // Get user's analysis history
-router.get("/history", history);
+router.get("/history", asyncHandler(history));
 
 // Get a specific analysis
-router.get("/:id", validateAnalysisId, getAnalysis);
+router.get(
+  "/:id",
+  validateAnalysisId,
+  asyncHandler(getAnalysis)
+);
 
 // Delete a specific analysis
-router.delete("/:id", validateAnalysisId, deleteAnalysis);
+router.delete(
+  "/:id",
+  validateAnalysisId,
+  asyncHandler(deleteAnalysis)
+);
 
 export default router;
+
